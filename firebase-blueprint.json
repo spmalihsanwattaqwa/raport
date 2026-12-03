@@ -1,0 +1,419 @@
+{
+  "entities": {
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global school configuration, grading weights, predicates, and initialization state.",
+      "type": "object",
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "SCHOOL_NAME": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "SCHOOL_LEVEL": { "type": "string", "enum": ["WUSTHA", "ULYA", "'ALY"] },
+        "STATISTIC_NUMBER": { "type": "string", "maxLength": 60 },
+        "NPSN": { "type": "string", "maxLength": 40 },
+        "IJAZAH_CONFIG": { "type": "object" },
+        "SCHOOL_ADDRESS": { "type": "string", "maxLength": 400 },
+        "CITY": { "type": "string", "maxLength": 120 },
+        "SHEIKH_NAME": { "type": "string", "maxLength": 150 },
+        "SHEIKH_SIGNATURE": { "type": "string", "maxLength": 450000 },
+        "PRINCIPAL_NAME": { "type": "string", "maxLength": 150 },
+        "PRINCIPAL_NIP": { "type": "string", "maxLength": 60 },
+        "ACTIVE_YEAR": { "type": "string", "maxLength": 30 },
+        "ACTIVE_SEMESTER": { "type": "number" },
+        "REPORT_DATE": { "type": "string", "maxLength": 30 },
+        "REPORT_SIGNATURE_OPTION": { "type": "string", "enum": ["WALI_KELAS", "WALI_SISWA", "KOSONG"] },
+        "LOGO_FILE_ID": { "type": "string", "maxLength": 450000 },
+        "PTS_WEIGHT": { "type": "number" },
+        "PAS_WEIGHT": { "type": "number" },
+        "ASSESSMENT_CATEGORIES": { "type": "array" },
+        "RANK_BASIS": { "type": "string", "enum": ["TOTAL", "AVERAGE"] },
+        "SCORE_ROUNDING": { "type": "string", "enum": ["ROUND", "DECIMAL"] },
+        "SCORE_SCALE": { "type": "string", "enum": ["SATUAN", "PULUHAN"] },
+        "CONVERSION_ORIG_MIN": { "type": "number" },
+        "CONVERSION_ORIG_MAX": { "type": "number" },
+        "CONVERSION_TARGET_MIN": { "type": "number" },
+        "CONVERSION_TARGET_MAX": { "type": "number" },
+        "GRADE_CATEGORIES": { "type": "array" },
+        "SYAKHSIYAH_CATEGORIES": { "type": "array" },
+        "EXTRA_CATEGORIES": { "type": "array" },
+        "GOOGLE_SHEET_NAME": { "type": "string", "maxLength": 200 },
+        "GOOGLE_SHEET_URL": { "type": "string", "maxLength": 500 },
+        "GOOGLE_AUTO_SYNC": { "type": "boolean" },
+        "GOOGLE_LAST_SYNC": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["initialized", "SCHOOL_NAME", "SCHOOL_LEVEL", "ACTIVE_YEAR", "ACTIVE_SEMESTER", "createdAt", "updatedAt"]
+    },
+    "AdminSheetsSecret": {
+      "title": "AdminSheetsSecret",
+      "description": "Isolated Google Apps Script webhook credentials accessible only to Admins.",
+      "type": "object",
+      "properties": {
+        "APPS_SCRIPT_WEBHOOK_URL": { "type": "string", "maxLength": 500 },
+        "APPS_SCRIPT_SYNC_KEY": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["APPS_SCRIPT_WEBHOOK_URL", "APPS_SCRIPT_SYNC_KEY", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin UID registry for elevated database access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Admin-managed staff role directory keyed by normalized email.",
+      "type": "object",
+      "properties": {
+        "USER_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "NAME": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "EMAIL": { "type": "string", "format": "email", "maxLength": 200 },
+        "USERNAME": { "type": "string", "maxLength": 120 },
+        "ROLE": { "type": "string", "enum": ["ADMIN", "WALI_KELAS", "GURU", "KEPALA_SEKOLAH"] },
+        "SCHOOL_LEVEL": { "type": "string", "maxLength": 40 },
+        "ACTIVE": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["USER_ID", "NAME", "EMAIL", "ROLE", "ACTIVE", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile document isolated per UID.",
+      "type": "object",
+      "properties": {
+        "UID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "USER_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "NAME": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "EMAIL": { "type": "string", "format": "email", "maxLength": 200 },
+        "USERNAME": { "type": "string", "maxLength": 120 },
+        "ROLE": { "type": "string", "enum": ["ADMIN", "WALI_KELAS", "GURU", "KEPALA_SEKOLAH"] },
+        "SCHOOL_LEVEL": { "type": "string", "maxLength": 40 },
+        "ACTIVE": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["UID", "USER_ID", "NAME", "EMAIL", "ROLE", "ACTIVE", "createdAt", "updatedAt"]
+    },
+    "AcademicYear": {
+      "title": "AcademicYear",
+      "description": "Academic year master record.",
+      "type": "object",
+      "properties": {
+        "YEAR_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "YEAR_NAME": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "ACTIVE_SEMESTER": { "type": "number" },
+        "IS_ACTIVE": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["YEAR_ID", "YEAR_NAME", "ACTIVE_SEMESTER", "IS_ACTIVE", "createdAt", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Class master record per academic year.",
+      "type": "object",
+      "properties": {
+        "CLASS_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "LEVEL": { "type": "string", "enum": ["WUSTHA", "ULYA", "'ALY"] },
+        "GRADE": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "CLASS_NAME": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "HOMEROOM_TEACHER": { "type": "string", "maxLength": 150 },
+        "ACADEMIC_YEAR": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "ACTIVE": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["CLASS_ID", "LEVEL", "GRADE", "CLASS_NAME", "ACADEMIC_YEAR", "ACTIVE", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student master biodata and family/guardian details.",
+      "type": "object",
+      "properties": {
+        "STUDENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "NIS": { "type": "string", "maxLength": 40 },
+        "NISN": { "type": "string", "maxLength": 40 },
+        "NIK": { "type": "string", "maxLength": 40 },
+        "KK_NUMBER": { "type": "string", "maxLength": 40 },
+        "NAME": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "FATHER_NAME": { "type": "string", "maxLength": 150 },
+        "MOTHER_NAME": { "type": "string", "maxLength": 150 },
+        "FATHER_DECEASED": { "type": "boolean" },
+        "MOTHER_DECEASED": { "type": "boolean" },
+        "GENDER": { "type": "string", "enum": ["L", "P"] },
+        "BIRTH_PLACE": { "type": "string", "maxLength": 120 },
+        "BIRTH_DATE": { "type": "string", "maxLength": 30 },
+        "CHILD_ORDER": { "type": "string", "maxLength": 10 },
+        "SIBLING_COUNT": { "type": "string", "maxLength": 10 },
+        "RELIGION": { "type": "string", "maxLength": 40 },
+        "CLASS_ID": { "type": "string", "maxLength": 128 },
+        "ADDRESS": { "type": "string", "maxLength": 300 },
+        "RT_RW": { "type": "string", "maxLength": 30 },
+        "VILLAGE": { "type": "string", "maxLength": 120 },
+        "DISTRICT": { "type": "string", "maxLength": 120 },
+        "REGENCY": { "type": "string", "maxLength": 120 },
+        "PROVINCE": { "type": "string", "maxLength": 120 },
+        "KEDATANGAN": { "type": "string", "maxLength": 60 },
+        "PARENT_NAME": { "type": "string", "maxLength": 150 },
+        "WALI_MODE": { "type": "string", "enum": ["AYAH", "IBU", "ORANG_TUA_LAIN", "ORANG_TUA", "MANUAL"] },
+        "WALI_NAME": { "type": "string", "maxLength": 150 },
+        "WALI_RELATION": { "type": "string", "maxLength": 80 },
+        "WALI_ADDRESS": { "type": "string", "maxLength": 300 },
+        "WALI_SOURCE_KEY": { "type": "string", "maxLength": 200 },
+        "PHOTO": { "type": "string", "maxLength": 700000 },
+        "PHONE": { "type": "string", "maxLength": 40 },
+        "STATUS": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "STATUS_DATE": { "type": "string", "maxLength": 30 },
+        "ENTRY_YEAR": { "type": "string", "maxLength": 30 },
+        "FATHER_NIK": { "type": "string", "maxLength": 40 },
+        "MOTHER_NIK": { "type": "string", "maxLength": 40 },
+        "FATHER_EDU_LEVEL": { "type": "string", "maxLength": 60 },
+        "FATHER_EDU_SCHOOL": { "type": "string", "maxLength": 180 },
+        "MOTHER_EDU_LEVEL": { "type": "string", "maxLength": 60 },
+        "MOTHER_EDU_SCHOOL": { "type": "string", "maxLength": 180 },
+        "FATHER_JOB": { "type": "string", "maxLength": 120 },
+        "MOTHER_JOB": { "type": "string", "maxLength": 120 },
+        "FATHER_INCOME": { "type": "string", "maxLength": 80 },
+        "MOTHER_INCOME": { "type": "string", "maxLength": 80 },
+        "FATHER_ISLAMIC_ORG": { "type": "string", "maxLength": 120 },
+        "MOTHER_ISLAMIC_ORG": { "type": "string", "maxLength": 120 },
+        "FATHER_NONFORMAL_EDU": { "type": "string", "maxLength": 500 },
+        "MOTHER_NONFORMAL_EDU": { "type": "string", "maxLength": 500 },
+        "PESANTREN_HISTORY": { "type": "array" },
+        "ACHIEVEMENTS": { "type": "array" },
+        "MEDICAL_HISTORY": { "type": "array" },
+        "KK_MEMBERS": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["STUDENT_ID", "NAME", "GENDER", "STATUS", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment and promotion record per academic year.",
+      "type": "object",
+      "properties": {
+        "ENROLLMENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "STUDENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "CLASS_ID": { "type": "string", "maxLength": 128 },
+        "ACADEMIC_YEAR": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "STATUS": { "type": "string", "enum": ["AKTIF", "NONAKTIF"] },
+        "STATUS_SEMESTER": { "type": "number" },
+        "STATUS_DATE": { "type": "string", "maxLength": 30 },
+        "PROMOTION_RESULT": { "type": "string", "enum": ["BELUM", "NAIK", "TINGGAL", "LULUS", "PINDAH"] },
+        "GRADUATION_PATH": { "type": "string", "enum": ["", "KE_ULYA", "KHIDMAH", "PINDAH"] },
+        "NEXT_CLASS_ID": { "type": "string", "maxLength": 128 },
+        "NEXT_ACADEMIC_YEAR": { "type": "string", "maxLength": 30 },
+        "DIPLOMA_NUMBER": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ENROLLMENT_ID", "STUDENT_ID", "CLASS_ID", "ACADEMIC_YEAR", "STATUS", "PROMOTION_RESULT", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Curriculum subject definition.",
+      "type": "object",
+      "properties": {
+        "SUBJECT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "LEVEL": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "CODE": { "type": "string", "maxLength": 40 },
+        "SUBJECT_NAME": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "SUBJECT_NAME_ARAB": { "type": "string", "maxLength": 150 },
+        "GROUP_NAME": { "type": "string", "maxLength": 100 },
+        "DISPLAY_ORDER": { "type": "number" },
+        "ACTIVE": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["SUBJECT_ID", "LEVEL", "SUBJECT_NAME", "DISPLAY_ORDER", "ACTIVE", "createdAt", "updatedAt"]
+    },
+    "Score": {
+      "title": "Score",
+      "description": "Student subject assessment scores (PTS, PAS, Final).",
+      "type": "object",
+      "properties": {
+        "SCORE_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "STUDENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "SUBJECT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "CLASS_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "SEMESTER": { "type": "number" },
+        "ACADEMIC_YEAR": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "PTS": { "type": "number" },
+        "PAS": { "type": "number" },
+        "COMPONENT_SCORES": { "type": "object" },
+        "FINAL_SCORE": { "type": "number" },
+        "FINAL_SCORE_ARAB": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["SCORE_ID", "STUDENT_ID", "SUBJECT_ID", "CLASS_ID", "SEMESTER", "ACADEMIC_YEAR", "createdAt", "updatedAt"]
+    },
+    "Recap": {
+      "title": "Recap",
+      "description": "Computed class ranking and average recap per student/semester.",
+      "type": "object",
+      "properties": {
+        "RECAP_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "STUDENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "CLASS_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "SEMESTER": { "type": "number" },
+        "ACADEMIC_YEAR": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "TOTAL_SCORE": { "type": "number" },
+        "AVERAGE_SCORE": { "type": "number" },
+        "AVERAGE_ARAB": { "type": "string", "maxLength": 200 },
+        "RANK": { "type": "number" },
+        "PREDICATE": { "type": "string", "maxLength": 80 },
+        "PROMOTION_STATUS": { "type": "string", "enum": ["BELUM", "NAIK", "TINGGAL", "LULUS", "PINDAH"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["RECAP_ID", "STUDENT_ID", "CLASS_ID", "SEMESTER", "ACADEMIC_YEAR", "TOTAL_SCORE", "AVERAGE_SCORE", "RANK", "updatedAt"]
+    },
+    "Extracurricular": {
+      "title": "Extracurricular",
+      "description": "Student extracurricular activity record.",
+      "type": "object",
+      "properties": {
+        "EXTRA_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "STUDENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "SEMESTER": { "type": "number" },
+        "ACADEMIC_YEAR": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "ACTIVITY": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "PREDICATE": { "type": "string", "maxLength": 80 },
+        "DESCRIPTION": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["EXTRA_ID", "STUDENT_ID", "SEMESTER", "ACADEMIC_YEAR", "ACTIVITY", "createdAt", "updatedAt"]
+    },
+    "TeacherNote": {
+      "title": "TeacherNote",
+      "description": "Syakhsiyah, attendance, tahfidz, and homeroom note per student/semester.",
+      "type": "object",
+      "properties": {
+        "NOTE_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "STUDENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "CLASS_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "SEMESTER": { "type": "number" },
+        "ACADEMIC_YEAR": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "SYAKHSIYAH_SULUK": { "type": "string", "maxLength": 60 },
+        "SYAKHSIYAH_NADHAFAH": { "type": "string", "maxLength": 60 },
+        "SYAKHSIYAH_MUWAZHABAH": { "type": "string", "maxLength": 60 },
+        "SICK": { "type": "number" },
+        "PERMISSION": { "type": "number" },
+        "ABSENT": { "type": "number" },
+        "NOTE": { "type": "string", "maxLength": 600 },
+        "TAHFIDZ_TYPE": { "type": "string", "maxLength": 60 },
+        "TAHFIDZ_SCORE": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["NOTE_ID", "STUDENT_ID", "CLASS_ID", "SEMESTER", "ACADEMIC_YEAR", "createdAt", "updatedAt"]
+    },
+    "ReportFile": {
+      "title": "ReportFile",
+      "description": "Report generation readiness record per student/semester.",
+      "type": "object",
+      "properties": {
+        "REPORT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "STUDENT_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "CLASS_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "SEMESTER": { "type": "number" },
+        "ACADEMIC_YEAR": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "READY": { "type": "boolean" },
+        "GENERATED_AT": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["REPORT_ID", "STUDENT_ID", "CLASS_ID", "SEMESTER", "ACADEMIC_YEAR", "READY", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity audit log entry.",
+      "type": "object",
+      "properties": {
+        "LOG_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "TIMESTAMP": { "type": "string", "maxLength": 60 },
+        "USER_ID": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "USERNAME": { "type": "string", "maxLength": 150 },
+        "ROLE": { "type": "string", "maxLength": 40 },
+        "ACTION": { "type": "string", "maxLength": 80 },
+        "DETAIL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["LOG_ID", "TIMESTAMP", "USER_ID", "USERNAME", "ROLE", "ACTION", "DETAIL", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "School configuration singleton document (settings)."
+    },
+    "/admin_secrets/{secretId}": {
+      "schema": { "$ref": "#/entities/AdminSheetsSecret" },
+      "description": "Admin-only Google Sheets webhook secret configuration."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin UID registry."
+    },
+    "/role_assignments/{emailKey}": {
+      "schema": { "$ref": "#/entities/RoleAssignment" },
+      "description": "Admin-managed role assignment keyed by normalized email."
+    },
+    "/user_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile isolated per UID."
+    },
+    "/academic_years/{yearId}": {
+      "schema": { "$ref": "#/entities/AcademicYear" },
+      "description": "Academic years."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "School classes."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students biodata."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student enrollments and promotion results."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Curriculum subjects."
+    },
+    "/scores/{scoreId}": {
+      "schema": { "$ref": "#/entities/Score" },
+      "description": "Student scores."
+    },
+    "/recaps/{recapId}": {
+      "schema": { "$ref": "#/entities/Recap" },
+      "description": "Computed class recaps and rankings."
+    },
+    "/extracurriculars/{extraId}": {
+      "schema": { "$ref": "#/entities/Extracurricular" },
+      "description": "Student extracurricular records."
+    },
+    "/teacher_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/TeacherNote" },
+      "description": "Teacher notes, attendance, syakhsiyah, and tahfidz."
+    },
+    "/report_files/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportFile" },
+      "description": "Report card generation readiness flags."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable activity audit log."
+    }
+  }
+}

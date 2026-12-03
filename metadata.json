@@ -1,0 +1,6 @@
+{
+  "name": "eRapor Alwa",
+  "description": "Aplikasi pengolahan nilai PTS/PAS, terbilang angka bahasa Arab otomatis (tafqit), rekapitulasi peringkat, transkrip multi-semester, biodata siswa, dan cetak rapor bahasa Arab A4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
